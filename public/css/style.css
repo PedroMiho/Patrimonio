@@ -38,6 +38,14 @@ button, input, select { font: inherit; }
 .inventory-heading h2 { margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 20px; font-weight: 600; }
 .inventory-heading p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
 .inventory-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 9px; color: var(--forest); background: var(--mint); font-size: 19px; }
+.inventory-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 12px; margin: 0 27px 16px; }
+.summary-card { display: flex; min-height: 74px; align-items: center; gap: 12px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.summary-card-warning { border-color: #ead9d4; background: #fffaf8; }
+.summary-icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 7px; color: var(--forest); background: var(--mint); font-size: 18px; }
+.summary-card-warning .summary-icon { color: #a94e37; background: #fff0eb; }
+.summary-card div { display: flex; min-width: 0; flex-direction: column; }
+.summary-label { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.summary-value { margin-top: 2px; color: var(--ink); font-family: "Space Grotesk", sans-serif; font-size: 24px; line-height: 1; }
 .filter-bar { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(210px, .55fr) auto; align-items: end; gap: 16px; margin: 0 27px; padding: 18px 0 21px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .form-label { margin-bottom: 7px; color: #46534d; font-size: 12px; font-weight: 700; }
 .form-control, .form-select, .input-group-text { min-height: 43px; border-color: #dce2dd; color: var(--ink); background-color: #fff; }
@@ -100,6 +108,7 @@ button, input, select { font: inherit; }
   .page-heading h1 { font-size: 29px; }
   .page-description { max-width: 390px; font-size: 13px; }
   .inventory-heading { padding: 20px 18px 16px; }
+  .inventory-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: 18px; }
   .filter-bar { grid-template-columns: 1fr; gap: 12px; margin-inline: 18px; }
   .btn-filter-clear { justify-self: start; }
   .table-meta { padding-inline: 18px; }
@@ -109,6 +118,7 @@ button, input, select { font: inherit; }
 }
 
 @media (max-width: 480px) {
+  .inventory-summary { grid-template-columns: 1fr; }
   .header-context { display: none; }
   .page-heading { flex-direction: column; align-items: stretch; }
   .page-heading h1 { font-size: 29px; }

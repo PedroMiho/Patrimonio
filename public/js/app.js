@@ -13,6 +13,7 @@
     tbody: $('tbody'), contadores: $('contadores'), mensagem: $('mensagem'), mensagemModal: $('mensagem-modal'),
     porPagina: $('por-pagina'), paginaAnterior: $('pagina-anterior'), paginaProxima: $('pagina-proxima'),
     paginaAtual: $('pagina-atual'), paginacaoResumo: $('paginacao-resumo'),
+    indicadorFaltantes: $('indicador-faltantes'), indicadorAmbientes: $('indicador-ambientes'),
   };
   const inputs = Object.fromEntries(CAMPOS.map((c) => [c, $(c)]));
   const modal = bootstrap.Modal.getOrCreateInstance(el.modal);
@@ -98,6 +99,7 @@
       const r = await api(`/api/patrimonios${qs ? `?${qs}` : ''}`, { signal: controlador.signal });
       renderizar(r.data);
       pagina = r.pagina;
+      el.indicadorFaltantes.textContent = String(r.total ?? 0);
       const filtrando = Boolean(el.busca.value.trim() || el.ambiente.value);
       el.contadores.textContent = filtrando
         ? `${r.resultados} resultado(s) encontrado(s) | ${r.total} patrimônio(s) no inventário`
@@ -131,6 +133,8 @@
       todos.value = ''; todos.textContent = 'Todos os ambientes';
       el.ambiente.replaceChildren(todos, ...opcoes);
       el.ambiente.value = r.data.some((a) => a.codigo_ambiente === atual) ? atual : '';
+      const ambientesAtivos = new Set(r.data.map((ambiente) => ambiente.codigo_ambiente));
+      el.indicadorAmbientes.textContent = String(r.total ?? ambientesAtivos.size);
     } catch (err) {
       mostrarMensagem(err.message, 'erro');
     }
